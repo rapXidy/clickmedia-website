@@ -47,7 +47,7 @@ export function About() {
   );
 }
 
-export function ServicesGrid() {
+export function ServicesGrid({ showIconCredit = true }) {
   const s = en.services;
   return (
     <section className="wrap">
@@ -62,7 +62,9 @@ export function ServicesGrid() {
           </article>
         ))}
       </div>
-      <p className="muted"><a className="link" href={s.iconCredit.href}>{s.iconCredit.label}</a></p>
+      {showIconCredit && (
+        <p className="muted"><a className="link" href={s.iconCredit.href}>{s.iconCredit.label}</a></p>
+      )}
       <p className="help">{s.help} <Link className="link" to="/contact">{en.cta.contact}</Link></p>
     </section>
   );

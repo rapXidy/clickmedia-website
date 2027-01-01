@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import en from '../content/en.js';
 
-export default function Footer() {
+export default function Footer({ showIconCredit = false }) {
   const f = en.footer, c = en.contact;
+  const { iconCredit } = en.services;
   return (
     <footer className="site-footer">
       <div className="wrap cols">
@@ -23,7 +24,12 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap sub">
-        <p>{f.rights}</p>
+        <p>
+          {f.rights}
+          {showIconCredit && (
+            <><br /><a href={iconCredit.href}>{iconCredit.label}</a></>
+          )}
+        </p>
         <ul className="social">{en.social.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
       </div>
     </footer>

@@ -44,7 +44,7 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      <Footer />
+      <Footer showIconCredit={pathname === '/'} />
     </>
   );
 }
