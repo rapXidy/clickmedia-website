@@ -45,6 +45,15 @@ nav a:hover,nav a.active{border-color:var(--rec)}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
 .lead{font-size:1.2rem;color:var(--teal);font-weight:500}
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.about-photo { position: relative; align-self: stretch; }
+.about-photo img, .about-photo .img-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 820px) { .about-photo { aspect-ratio: 1; } }
 .ticks{list-style:none;padding:0}.ticks li{padding:.5rem 0 .5rem 1.6rem;position:relative;border-top:1px solid var(--haze)}
 .ticks li::before{content:'';position:absolute;left:0;top:1.05rem;width:.6rem;height:.6rem;background:var(--rec);border-radius:50%}
 .grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}

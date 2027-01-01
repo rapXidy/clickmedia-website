@@ -40,7 +40,9 @@ export function About() {
         {a.text.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
         <ul className="ticks">{a.points.map((p) => <li key={p}>{p}</li>)}</ul>
       </div>
-      <SmartImage src={a.image} alt={a.imageAlt} />
+      <div className="about-photo">
+        <SmartImage src={a.image} alt={a.imageAlt} />
+      </div>
     </section>
   );
 }
